@@ -1,0 +1,196 @@
+/* ============== Basic page layout ============== */
+:root{
+  --accent: #2a4d8f;
+  --muted: #f0f0f0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--muted);
+  color: #222;
+  line-height: 1.5;
+}
+
+/* ============== Skip link (oculto por defecto, visible con :focus) ============== */
+.skip-link {
+  position: absolute; /* uso de la propiedad position como pide la tarea */
+  left: -9999px;     /* fuera de pantalla por defecto */
+  top: auto;
+  background: #ffd;
+  padding: 8px 12px;
+  border: 2px solid #333;
+  z-index: 999;
+  text-decoration: none;
+  color: #000;
+}
+
+/* solo visible cuando está enfocado (con teclado) */
+.skip-link:focus {
+  left: 10px;
+  top: 10px;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* ============== Header & navigation ============== */
+header {
+  padding: 12px;
+  background: #fff;
+  overflow: auto; /* para contener floats si las imagenes usan float */
+  text-align: center;
+}
+
+/* Navegación: inline-block y ancho ~80% */
+nav {
+  display: inline-block;       /* bloque en línea */
+  width: 80%;                  /* ancho alrededor del 80% */
+  text-align: center;
+  vertical-align: middle;
+  margin-bottom: 10px;
+}
+
+/* imagen dentro de nav (selector descendente) */
+nav img {
+  width: 10%; /* ~10% del ancho de nav */
+  max-width: 80px;
+  vertical-align: middle;
+  margin-right: 12px;
+  border-radius: 6px;
+  border: 2px solid #ccc;
+}
+
+/* lista de navegación */
+nav ul{
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav li{
+  display: inline; /* el li lo hacemos inline para que queden en una línea */
+  margin: 0 10px;
+}
+
+/* ESTILO para li comentado (tal como se pedía) */
+/*
+li {
+  background: yellow;
+  padding: 8px;
+  border-radius: 4px;
+}
+*/
+
+nav a{
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 700;
+  padding: 6px 8px;
+  transition: color 200ms ease, transform 200ms ease;
+}
+
+/* :hover en los enlaces - requisito de usar pseudoclase hover */
+nav a:hover,
+nav a:focus {
+  color: #e85a4f;
+  transform: translateY(-2px);
+}
+
+/* imagen del header (usar float para que el texto lo envuelva) */
+.header-photo {
+  float: left;    /* la propiedad float debe "hacer algo interesante" */
+  margin-right: 14px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  border: 3px solid #ccc;
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+/* encabezados */
+h1, h2 {
+  color: var(--accent);
+  font-family: "Georgia", serif;
+  margin-top: 6px;
+}
+
+/* ============== Grid (clase .grid) ============== */
+.grid {
+  display: grid;
+  grid-template-columns: 40% 40%; /* dos columnas aproximadamente 40% */
+  gap: 20px;
+  row-gap: 24px;
+  justify-content: center; /* centra la grid dentro del contenedor */
+  align-items: start;
+  padding: 12px;
+  margin: 12px;
+  background: #fff;
+  border-radius: 6px;
+}
+
+/* diseñar solo las imágenes dentro de .grid (selector descendente) */
+.grid img {
+  width: 100%;
+  border: 4px solid #333;
+  padding: 6px;
+  border-radius: 12px;
+  box-sizing: border-box;
+  transition: transform 250ms ease;
+}
+.grid img:hover { transform: scale(1.02); }
+
+/* ============== Flex (clase .flex) ============== */
+.flex {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  margin: 12px;
+  background: #ffff66; /* amarillo parecido al ejemplo */
+  border-radius: 6px;
+}
+
+/* aplicar box model a todas las imágenes (global) */
+img {
+  border: 3px solid #333;
+  padding: 4px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+/* imágenes dentro de .flex (nth-child para variar border-radius) */
+.flex img {
+  width: 120px; /* tamaño base en la galería flexible */
+  height: auto;
+}
+.flex img:nth-child(odd) { border-radius: 50%; }   /* circulares en posiciones impares */
+.flex img:nth-child(even) { border-radius: 8px; }  /* menos redondeadas en pares */
+
+.flex img:hover {
+  transform: scale(1.06);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.18);
+}
+
+/* ============== Footer ============== */
+footer {
+  text-align: center;
+  padding: 12px;
+  background-color: #e9e9e9;
+  font-size: 14px;
+  margin-top: 18px;
+}
+
+/* ============== Responsive small screens ============== */
+@media (max-width: 700px) {
+  nav { width: 100%; }
+  nav img { display:none; } /* ocultar logo en móviles si hace falta */
+  .grid { grid-template-columns: 1fr; } /* una columna en pantallas pequeñas */
+  .flex img { width: 90px; }
+  .header-photo { float:none; display:block; margin: 0 auto 12px auto; }
+}
